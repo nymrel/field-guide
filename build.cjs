@@ -20,14 +20,20 @@ function page(t,main){
  const hd=t?t.title+' · '+title:title+' · Six free everyday tools';
  const description=t?t.summary+' '+t.lesson:summary;
  const url=link(t);
- const data={'@context':'https://schema.org','@type':t?'WebApplication':'CollectionPage',name:t?t.title:title,url,description,publisher:{'@type':'Organization',name:'Nymrel',url:'https://nymrel.com/'},...(t?{applicationCategory:'UtilitiesApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}:{hasPart:tools.map(x=>({'@type':'WebApplication',name:x.title,url:link(x)}))})};
+ const preview=origin+'/share.png';
+ const org={'@context':'https://schema.org','@type':'Organization','@id':'https://nymrel.com/#organization',name:'Nymrel',url:'https://nymrel.com/'};
+ const site={'@context':'https://schema.org','@type':'WebSite','@id':origin+'/#website',name:title,url:link(),publisher:{'@id':org['@id']}};
+ const data={'@context':'https://schema.org','@type':t?'WebApplication':'CollectionPage',name:t?t.title:title,url,description,isPartOf:{'@id':site['@id']},publisher:{'@id':org['@id']},image:preview,...(t?{applicationCategory:'UtilitiesApplication',operatingSystem:'Any',offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}}:{hasPart:tools.map(x=>({'@type':'WebApplication',name:x.title,url:link(x)}))})};
  return `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(hd)}</title>
 <meta name="description" content="${escape(description)}"><meta name="theme-color" content="#103f3b">
 <link rel="canonical" href="${url}"><link rel="icon" type="image/svg+xml" href="/icon.svg"><link rel="stylesheet" href="/style.css">
 <link rel="alternate" type="application/rss+xml" title="Nymrel Field Guide" href="/feed.xml"><link rel="alternate" type="application/json" href="/catalog.json">
-<meta property="og:title" content="${escape(hd)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary">
+<meta property="og:title" content="${escape(hd)}"><meta property="og:description" content="${escape(description)}"><meta property="og:url" content="${url}"><meta property="og:type" content="website"><meta property="og:site_name" content="Nymrel Field Guide"><meta property="og:image" content="${preview}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Nymrel Field Guide, six free tools">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${escape(hd)}"><meta name="twitter:description" content="${escape(description)}"><meta name="twitter:image" content="${preview}"><meta name="twitter:image:alt" content="Nymrel Field Guide, six free tools">
 <meta name="referrer" content="no-referrer"><script type="application/ld+json">${JSON.stringify(data)}</script>
+<script type="application/ld+json">${JSON.stringify(site)}</script>
+<script type="application/ld+json">${JSON.stringify(org)}</script>
 ${t?'<script defer src="/core.js"></script><script defer src="/client.js"></script>':''}</head>
 <body><header><a class="brand" href="/"><img alt="" width="36" height="36" src="/icon.svg">Field Guide</a>${t?'<a href="/">All six tools</a>':'<a href="https://nymrel.com/">By Nymrel ↗</a>'}</header>
 <main>${main}</main>
@@ -63,6 +69,7 @@ put('robots.txt','User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 put('llms.txt','# '+title+'\n\n> '+summary+'\n\n## Tools\n\n'+tools.map(t=>'- ['+t.title+']('+link(t)+'): '+t.summary).join('\n')+'\n\n## For agents\n\n- [Read-only catalog]('+origin+'/catalog.json): Input names and example results. No data upload endpoint.\n- [Source and tests]('+repo+')\n');
 put('feed.xml','<?xml version="1.0" encoding="utf-8"?>\n<rss version="2.0"><channel><title>'+title+'</title><description>'+summary+'</description><link>'+link()+'</link>\n'+catalog.map(t=>'<item><title>'+escape(t.title)+'</title><description>'+escape(t.summary+' '+t.lesson)+'</description><link>'+t.url+'</link><guid>'+t.url+'</guid></item>').join('\n')+'\n</channel></rss>\n');
 for(const name of ['icon.svg','core.js','client.js','style.css'])put(name,fs.readFileSync(path.join(__dirname,name),'utf8'));
+put('share.png',Buffer.from(fs.readFileSync(path.join(__dirname,'share.png.base64'),'ascii'),'base64'));
 const sha=text=>crypto.createHash('sha256').update(text).digest('hex');
 const hashes=Object.fromEntries(Object.keys(files).sort().map(k=>[k,sha(files[k])]));
 put('release.json',JSON.stringify({name:title,build:sha(JSON.stringify(hashes)),sha256:hashes},null,2)+'\n');

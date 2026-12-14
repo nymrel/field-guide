@@ -47,9 +47,15 @@
     return Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
   }
   function windowCheck({ arrival, close, duration }) {
-    const left = clock(close, "closing time") - clock(arrival, "arrival time");
+    const end = clock(close, "closing time");
+    const left = end - clock(arrival, "arrival time");
     const stay = number(duration, "minutes on site", 1, 1440);
     const margin = left - stay;
+    const latest = end - stay;
+    const hour = Math.floor(latest / 60);
+    const time = (hour % 12 || 12) + ":" + String(latest % 60).padStart(2, "0") + (hour < 12 ? " AM" : " PM");
+    const cutoff = latest < 0 ? "This visit cannot fit before closing on the same day."
+      : "Arrive by " + time + " to finish at closing, assuming access.";
     const title = left < 0 ? "Arrival " + count(-left, "minute") + " after closing"
       : left === 0 ? "Arrival at closing"
       : margin < 0 ? count(-margin, "minute") + " short"
@@ -57,7 +63,7 @@
       : count(margin, "minute") + " to spare";
     return {
       title,
-      detail: "Same-day finish margin " + (margin > 0 ? "+" : "") + margin + " min after " + count(stay, "minute") + " on site.",
+      detail: cutoff + " Finish margin " + (margin > 0 ? "+" : "") + margin + " min after " + count(stay, "minute") + " on site.",
       next: margin > 0 ? "Confirm access hours before relying on the estimate."
         : "Confirm access or arrange an earlier visit. Allow time for delays."
     };

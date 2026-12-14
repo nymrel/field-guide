@@ -9,8 +9,8 @@ const home = read('index.html');
 require('./core.js');
 test('Release file inventory is reproducible', () => {
   assert.equal(hash(JSON.stringify(release.sha256)),release.build);
-  for(const [file,h] of Object.entries(release.sha256))assert.equal(hash(read(file)),h,file);
-  assert.equal(Object.keys(release.sha256).length,16);
+  for(const [file,h] of Object.entries(release.sha256))assert.equal(hash(fs.readFileSync(__dirname+'/dist/'+file)),h,file);
+  assert.equal(Object.keys(release.sha256).length,17);
 });
 test('Six direct links and seven canonical URLs', () => {
   assert.equal(new Set(catalog.tools.map(t=>t.id)).size,6);
@@ -35,4 +35,18 @@ for(const t of catalog.tools)test(t.id+' page has a local calculation and valid 
 });
 test('No tracking, network submission or HTML interpolation in interactive code',()=>{
   for(const file of ['core.js','client.js'])assert.doesNotMatch(read(file),/\.innerHTML|\.outerHTML|\bfetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|location\.search/);
+});
+test('Every link preview points to a real card and names the website and publisher',()=>{
+  const card=fs.readFileSync(__dirname+'/dist/share.png');
+  assert.equal(card.readUInt32BE(0),0x89504e47);
+  assert.equal(card.readUInt32BE(16),1200);
+  assert.equal(card.readUInt32BE(20),630);
+  for(const page of [home,...catalog.tools.map(t=>read(t.id+'/index.html'))]){
+    const schemas=Array.from(page.matchAll(/ld\+json">([^<]+)</g),m=>JSON.parse(m[1]));
+    assert.equal(schemas[1]['@type'],'WebSite');
+    assert.equal(schemas[2]['@type'],'Organization');
+    assert.equal(schemas[0].isPartOf['@id'],schemas[1]['@id']);
+    for(const name of ['og:image','twitter:image'])assert.ok(page.includes(name+'" content="https://fieldguide.nymrel.com/share.png"'));
+    for(const name of ['twitter:title','twitter:description','og:title','og:description'])assert.ok(page.includes(name+'" content="'));
+  }
 });

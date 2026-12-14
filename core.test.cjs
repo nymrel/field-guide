@@ -100,3 +100,10 @@ test("résumé draft contains the supplied outcome without invented metrics", ()
   assert.throws(() => check("skills", {result:"..."}));
   assert.throws(() => check("skills", {result:"a".repeat(121)}));
 });
+test("arrival cutoff shows the local clock or an impossible same-day window", () => {
+  assert.match(check("window").detail,/4:45 PM/);
+  assert.match(check("window",{close:"00:15"}).detail,/12:00 AM/);
+  assert.match(check("window",{close:"12:15"}).detail,/12:00 PM/);
+  assert.match(check("window",{close:"00:14"}).detail,/cannot fit/);
+  assert.match(check("window",{close:"23:59",duration:"1440"}).detail,/cannot fit/);
+});

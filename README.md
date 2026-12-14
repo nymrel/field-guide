@@ -49,3 +49,9 @@ tmpdir=$(mktemp -d)
 npm install --prefix "$tmpdir" --ignore-scripts --no-save jsdom@26.1.0
 NODE_PATH="$tmpdir/node_modules" node ui.test.cjs
 ```
+
+## Checking a release
+
+Run `node release.cjs` after the tests to validate the checksums. The bundled social card is decoded from `share.png.base64` at build time. The site itself requires only the generated files.
+
+For a static Vercel deployment, `node release.cjs files` prints the complete files array including the binary preview card. Before promoting a preview, pipe the provider's full list of file paths and UIDs to `node release.cjs check`. It verifies the exact file set and each byte digest. Check the public URL and test the examples again after promotion.
