@@ -63,4 +63,11 @@
   q('link').onclick = () => copy(document.querySelector('link[rel=canonical]').href, 'Link copied without your answers.');
   q('save').onclick = () => copy(form.dataset.tool==='skills' ? q('detail').textContent : ['summary','detail','next'].map(id=>q(id).textContent).join('\n'),'Copied to your clipboard.');
   form.querySelector('fieldset').disabled=false;
+  // Only fixed public case numbers can load a preset. User values never come from the URL.
+  const presets = JSON.parse(q('cases').textContent);
+  if (Object.hasOwn(presets, location.hash)) {
+    const values = presets[location.hash];
+    fields.forEach(el => { el.value = values[el.name]; });
+    check();
+  }
 })();

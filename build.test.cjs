@@ -10,12 +10,12 @@ require('./core.js');
 test('Release file inventory is reproducible', () => {
   assert.equal(hash(JSON.stringify(release.sha256)),release.build);
   for(const [file,h] of Object.entries(release.sha256))assert.equal(hash(fs.readFileSync(__dirname+'/dist/'+file)),h,file);
-  assert.equal(Object.keys(release.sha256).length,17);
+  assert.equal(Object.keys(release.sha256).length,19);
 });
 test('Six direct links and seven canonical URLs', () => {
   assert.equal(new Set(catalog.tools.map(t=>t.id)).size,6);
-  assert.equal(read('sitemap.xml').match(/<loc>/g).length,7);
-  assert.equal(read('feed.xml').match(/<item>/g).length,6);
+  assert.equal(read('sitemap.xml').match(/<loc>/g).length,8);
+  assert.equal(read('feed.xml').match(/<item>/g).length,7);
   for (const t of catalog.tools) {
     assert.ok(home.includes('href="/'+t.id+'/"'));
     for(const file of ['feed.xml','sitemap.xml','llms.txt'])assert.ok(read(file).includes(t.url));
@@ -49,4 +49,18 @@ test('Every link preview points to a real card and names the website and publish
     for(const name of ['og:image','twitter:image'])assert.ok(page.includes(name+'" content="https://fieldguide.nymrel.com/share.png"'));
     for(const name of ['twitter:title','twitter:description','og:title','og:description'])assert.ok(page.includes(name+'" content="'));
   }
+});
+test('26 public examples cover all six tools with unique headlines and input sets',()=>{
+  const cases=require('./weeks.json');
+  const examplePage=read('examples/index.html');
+  assert.equal(cases.length,26);
+  assert.equal(new Set(cases.map(x=>x.headline)).size,26);
+  assert.equal(new Set(cases.map(x=>JSON.stringify(x.input))).size,26);
+  for(const [i,c] of cases.entries()){
+    assert.equal(c.id,catalog.tools[i%6].id);
+    assert.ok(c.context&&c.takeaway&&FieldCore.run(c.id,c.input).detail);
+    assert.ok(examplePage.includes('href="/'+c.id+'/#case-'+(i+1)+'"'));
+  }
+  assert.ok(examplePage.includes('rel="canonical" href="https://fieldguide.nymrel.com/examples/"'));
+  assert.ok(read('sitemap.xml').includes('/examples/'));
 });

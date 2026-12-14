@@ -55,3 +55,11 @@ NODE_PATH="$tmpdir/node_modules" node ui.test.cjs
 Run `node release.cjs` after the tests to validate the checksums. The bundled social card is decoded from `share.png.base64` at build time. The site itself requires only the generated files.
 
 For a static Vercel deployment, `node release.cjs files` prints the complete files array including the binary preview card. Before promoting a preview, pipe the provider's full list of file paths and UIDs to `node release.cjs check`. It verifies the exact file set and each byte digest. Check the public URL and test the examples again after promotion.
+
+## Weekly practice
+
+[Browse the 26 worked examples](https://fieldguide.nymrel.com/examples/). Each example can be printed or opened as an editable exercise. The homepage spotlights a different case each Monday in Pacific time, starting December 14, 2026. It cycles after week 26. Only predetermined public case identifiers are recognized. Changes you make are never added to a link.
+
+## Live verification
+
+After building, run `node --test core.test.cjs build.test.cjs check-live.test.cjs` and then `node check-live.cjs` against production. The live comparison expects the same published revision at every URL. A mismatch during a deployment can be temporary. Check the release manifest and retry after the deployment is ready.

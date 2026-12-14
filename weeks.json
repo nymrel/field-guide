@@ -1,0 +1,184 @@
+[
+  {
+    "id": "window",
+    "headline": "Catch the receiving desk",
+    "context": "A driver expects to arrive ten minutes before the warehouse closes at 4 PM. Parking and unloading take 18 minutes.",
+    "input": {"arrival": "15:50", "close": "16:00", "duration": "18"},
+    "takeaway": "Ask receiving for an earlier unloading slot with room for a queue."
+  },
+  {
+    "id": "handoff",
+    "headline": "Pack the last school kits",
+    "context": "A supply drive has 29 kits left to pack. Five volunteers each need 4 minutes per kit.",
+    "input": {"open": "29", "people": "5", "minutes": "4"},
+    "takeaway": "Give the volunteer with five kits the final count sheet."
+  },
+  {
+    "id": "quotes",
+    "headline": "Compare the price of a print run",
+    "context": "For the same batch of menus, printer A quotes $185 plus $38 for delivery. Printer B quotes $210 with delivery included.",
+    "input": {"a": "185", "extrasA": "38", "b": "210", "extrasB": "0"},
+    "takeaway": "Confirm the paper weight on both estimates before approving the run."
+  },
+  {
+    "id": "scope",
+    "headline": "Price a podcast edit",
+    "context": "An editor budgets 3.5 hours at $60 an hour for a podcast episode. The producer wants a 10% buffer for revisions.",
+    "input": {"hours": "3.5", "rate": "60", "buffer": "10"},
+    "takeaway": "Specify how many rounds of edits the price covers."
+  },
+  {
+    "id": "facts",
+    "headline": "Check Saturday bakery hours",
+    "context": "The bakery opens at 7 AM on Saturdays and lists a 2 PM close on its website and 3 PM on the map. The owner last confirmed hours on January 9, 2027, and checks again on February 6.",
+    "input": {"first": "7 AM to 2 PM", "second": "7 AM to 3 PM", "verified": "2027-01-09", "asof": "2027-02-06"},
+    "takeaway": "Ask the Saturday manager when the counter stops serving customers."
+  },
+  {
+    "id": "skills",
+    "headline": "Show what changed at check-in",
+    "context": "A volunteer sorted event badges by surname using alphabetized trays. The team recorded a drop in average check-in time from 6 minutes to 4.",
+    "input": {"task": "Sorted event badges by surname", "method": "alphabetized trays", "result": "average check-in time fell from 6 minutes to 4"},
+    "takeaway": "Keep the timing sheets handy to explain how the team measured the change."
+  },
+  {
+    "id": "window",
+    "headline": "Leave time for a library pickup",
+    "context": "You reach the library at a quarter past five in the afternoon and need 12 minutes to collect reserved books. The desk closes at 6 PM.",
+    "input": {"arrival": "17:15", "close": "18:00", "duration": "12"},
+    "takeaway": "Check the hold expiration date before making the trip."
+  },
+  {
+    "id": "handoff",
+    "headline": "Label a museum collection",
+    "context": "Three assistants each have a supply tray and can work independently. They need to label 24 display cases at 7 minutes per case.",
+    "input": {"open": "24", "people": "3", "minutes": "7"},
+    "takeaway": "Mark eight cases for each assistant on the floor plan."
+  },
+  {
+    "id": "quotes",
+    "headline": "Break a tie on chair rentals",
+    "context": "For the same chairs, company A asks $260 plus $40 for delivery. Company B asks $275 plus $25 for setup.",
+    "input": {"a": "260", "extrasA": "40", "b": "275", "extrasB": "25"},
+    "takeaway": "Ask both companies whether pickup after the event costs extra."
+  },
+  {
+    "id": "scope",
+    "headline": "Estimate mural preparation",
+    "context": "A mural artist plans 12 hours of surface preparation at $45 an hour. The estimate includes a 20% buffer for uneven patches.",
+    "input": {"hours": "12", "rate": "45", "buffer": "20"},
+    "takeaway": "Quote primer and other materials on a separate line."
+  },
+  {
+    "id": "facts",
+    "headline": "Review the pool schedule",
+    "context": "The pool website and clubhouse sign both list weekday swim hours of 6 AM to 8 PM. The team last confirmed the hours on December 1, 2026, and reviews them on March 1, 2027.",
+    "input": {"first": "6 AM to 8 PM", "second": "6 AM to 8 PM", "verified": "2026-12-01", "asof": "2027-03-01"},
+    "takeaway": "Check the spring maintenance calendar before reprinting the timetable."
+  },
+  {
+    "id": "skills",
+    "headline": "Describe a cleaner inventory count",
+    "context": "A shop assistant used shelf codes to reconcile 320 stock records. The count uncovered 14 duplicate entries.",
+    "input": {"task": "Reconciled 320 stock records", "method": "shelf codes", "result": "identified 14 duplicate entries"},
+    "takeaway": "Check the duplicate count against the reconciliation log."
+  },
+  {
+    "id": "window",
+    "headline": "Plan a costume return",
+    "context": "A theatre crew reaches the rental shop half an hour before noon. The rental desk closes at noon, and the return inspection takes 30 minutes.",
+    "input": {"arrival": "11:30", "close": "12:00", "duration": "30"},
+    "takeaway": "Reserve an earlier inspection so a missing piece leaves time for a recount."
+  },
+  {
+    "id": "handoff",
+    "headline": "Cover the market stalls",
+    "context": "Six helpers are available to set up four stalls. Each stall has space for one helper and takes 15 minutes.",
+    "input": {"open": "4", "people": "6", "minutes": "15"},
+    "takeaway": "Assign the two spare helpers to place signs at the entrances."
+  },
+  {
+    "id": "quotes",
+    "headline": "Check a bicycle repair bill",
+    "context": "For the same wheel repair, shop A quotes $67.50 plus $8.25 for parts. Shop B quotes $72 plus $6.50 for parts.",
+    "input": {"a": "67.50", "extrasA": "8.25", "b": "72", "extrasB": "6.50"},
+    "takeaway": "Confirm that both estimates include a final wheel alignment check."
+  },
+  {
+    "id": "scope",
+    "headline": "Quote a tutoring workshop",
+    "context": "A tutor counts 2 hours of preparation and 3 hours of teaching at $55 an hour. The agreed buffer is 0%.",
+    "input": {"hours": "5", "rate": "55", "buffer": "0"},
+    "takeaway": "Show the preparation hours separately on the proposal."
+  },
+  {
+    "id": "facts",
+    "headline": "Fill in a missing pickup schedule",
+    "context": "The farm website lists Friday pickup from 2 PM to 6 PM. On April 9, 2027, the directory has no hours and the confirmation date is missing.",
+    "input": {"first": "2 PM to 6 PM", "second": "", "verified": "", "asof": "2027-04-09"},
+    "takeaway": "Request a dated pickup schedule from the farm before filling in the directory."
+  },
+  {
+    "id": "skills",
+    "headline": "Turn volunteer training into a résumé line",
+    "context": "A community kitchen lead trained 8 volunteers with a station checklist. All 8 completed a supervised shift.",
+    "input": {"task": "Trained 8 kitchen volunteers", "method": "with a station checklist", "result": "all 8 completed a supervised shift"},
+    "takeaway": "Prepare one example of a task the checklist helped a volunteer learn."
+  },
+  {
+    "id": "window",
+    "headline": "Check the parcel counter cutoff",
+    "context": "The bus reaches the parcel counter at 5 PM, exactly when the counter closes. Collecting a package takes 7 minutes.",
+    "input": {"arrival": "17:00", "close": "17:00", "duration": "7"},
+    "takeaway": "Choose a bus that gets you there with time to join the line."
+  },
+  {
+    "id": "handoff",
+    "headline": "Split a photo archive",
+    "context": "Four editors have 22 photo folders to review. Each folder takes about 9 minutes on a separate workstation.",
+    "input": {"open": "22", "people": "4", "minutes": "9"},
+    "takeaway": "Label the four folder groups with their assigned editors before review starts."
+  },
+  {
+    "id": "quotes",
+    "headline": "Compare moving estimates",
+    "context": "Mover A quotes $540 plus $85 for stairs. Mover B quotes $595 plus $65 for travel.",
+    "input": {"a": "540", "extrasA": "85", "b": "595", "extrasB": "65"},
+    "takeaway": "Get written confirmation that both estimates cover every flight of stairs."
+  },
+  {
+    "id": "scope",
+    "headline": "Set a photo retouching budget",
+    "context": "A photographer expects 6.25 hours of retouching at $72 an hour. The client requests a 12.5% buffer for extra adjustments.",
+    "input": {"hours": "6.25", "rate": "72", "buffer": "12.5"},
+    "takeaway": "Agree on the number of finished images before booking the work."
+  },
+  {
+    "id": "facts",
+    "headline": "Check two ways of writing noon",
+    "context": "A gallery website lists Sunday hours as noon to 4 PM and a visitor guide says 12 PM to 4 PM. The curator checked both on May 2, 2027, the day of the review.",
+    "input": {"first": "Noon to 4 PM", "second": "12 PM to 4 PM", "verified": "2027-05-02", "asof": "2027-05-02"},
+    "takeaway": "Use the same wording for noon in both listings to avoid another mismatch."
+  },
+  {
+    "id": "skills",
+    "headline": "Show how you organized feedback",
+    "context": "A support coordinator grouped 86 customer comments by theme using a shared spreadsheet. The team added 3 recurring questions to its help page.",
+    "input": {"task": "Grouped 86 customer comments by theme", "method": "a shared spreadsheet", "result": "the team added 3 recurring questions to its help page"},
+    "takeaway": "Prepare an anonymous example of how you chose a theme."
+  },
+  {
+    "id": "window",
+    "headline": "Reschedule a workshop drop-off",
+    "context": "A frame shop closes at 3 PM and you expect to arrive ten minutes later. Checking in the artwork takes 12 minutes.",
+    "input": {"arrival": "15:10", "close": "15:00", "duration": "12"},
+    "takeaway": "Book a morning drop-off with the framer."
+  },
+  {
+    "id": "handoff",
+    "headline": "Sort seed packets for a swap",
+    "context": "Seven gardeners have 50 seed packets to sort. Checking and labeling each packet takes 2 minutes.",
+    "input": {"open": "50", "people": "7", "minutes": "2"},
+    "takeaway": "Give one gardener eight packets and each of the others seven."
+  }
+]

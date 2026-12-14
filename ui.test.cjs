@@ -2,10 +2,10 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),{JSDOM,VirtualC
 const read=p=>fs.readFileSync(__dirname+'/dist/'+p,'utf8');
 const expected={skills:'Résumé draft',handoff:'30 minutes in parallel',window:'5 minutes short',quotes:'Bid B is $150.00 lower',scope:'$1,138.50 estimated labor',facts:'Hours differ. Check both sources.'};
 const flush=()=>new Promise(r=>setImmediate(r));
-function launch(id){
+function launch(id,hash=''){
  const errors=[];
  const vc = new VirtualConsole();vc.on('jsdomError',e=>errors.push(e.message));
- const dom=new JSDOM(read(id+'/index.html'),{url:'https://fieldguide.nymrel.com/'+id+'/?id=sensitive',runScripts:'outside-only',virtualConsole:vc});
+ const dom=new JSDOM(read(id+'/index.html'),{url:'https://fieldguide.nymrel.com/'+id+'/?id=sensitive'+hash,runScripts:'outside-only',virtualConsole:vc});
  const w=dom.window,d=w.document,q=id=>d.getElementById(id);
  w.HTMLElement.prototype.scrollIntoView=()=>{};
  w.eval(read('core.js'));w.eval(read('client.js'));
@@ -48,4 +48,36 @@ for(const [id,exp] of Object.entries(expected)){
  console.log('Passed',id);
  w.close();
 }
+const weeks=require('./weeks.json');
+const cards=new JSDOM(read('examples/index.html'),{runScripts:'outside-only'});
+const doc=cards.window.document;
+cards.window.eval(read('examples.js'));
+assert.equal(doc.querySelectorAll('.example').length,26);
+let printed=0;
+cards.window.print=()=>{assert.equal(doc.querySelectorAll('article.selected').length,1);printed++};
+for(const [i,row] of weeks.entries()){
+ const anchor='#case-'+(i+1), card=doc.querySelector(anchor);
+ assert.equal(card.querySelector('a').getAttribute('href'),'/'+row.id+'/'+anchor);
+ const {w,d,q,errors}=launch(row.id,anchor);
+ assert.equal(q('out').hidden,false);
+ assert.equal(q('summary').textContent,card.querySelector('strong').textContent);
+ assert.equal(q('detail').textContent,card.querySelector('.worked p').textContent);
+ for(const el of d.querySelectorAll('input'))assert.equal(el.value,row.input[el.name]);
+ q('clear').click();assert.ok(q('out').hidden);assert.deepEqual(errors,[]);
+ card.querySelector('.print').click();assert.ok(!doc.body.classList.contains('single'));w.close();
+}
+assert.equal(printed,26);
+cards.window.close();
+for(const anchor of ['#case-2','#case-1extra','#case-0','#case-3&arrival=12','#case-9999999']){
+ const {w,d,q}=launch('window',anchor);assert.ok(q('out').hidden);assert.ok([...d.querySelectorAll('input')].every(f=>!f.value));w.close();
+}
+for(let i=0;i<=26;i++){
+ const home=new JSDOM(read('index.html'),{runScripts:'outside-only'});
+ const w=home.window,when=Date.UTC(2026,11,14+i*7,12);
+ w.Date=class extends Date{constructor(){super(when)}};
+ w.eval(read('examples.js'));
+ assert.equal(w.document.getElementById('feature').getAttribute('href'),'/examples/#case-'+(i%26+1));
+ w.close();
+}
+console.log('Passed 26 editable examples, 26 print selections, unknown links and 27 weekly boundaries');
 })().catch(e=>{console.error(e);process.exitCode=1});
