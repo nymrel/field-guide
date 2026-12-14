@@ -1,0 +1,38 @@
+const fs = require('node:fs');
+const {test} = require('node:test');
+const assert = require('node:assert/strict');
+const hash = data => require('node:crypto').createHash('sha256').update(data).digest('hex');
+const read = name => fs.readFileSync(__dirname+'/dist/'+name, 'utf8');
+const release = JSON.parse(read('release.json'));
+const catalog = JSON.parse(read('catalog.json'));
+const home = read('index.html');
+require('./core.js');
+test('Release file inventory is reproducible', () => {
+  assert.equal(hash(JSON.stringify(release.sha256)),release.build);
+  for(const [file,h] of Object.entries(release.sha256))assert.equal(hash(read(file)),h,file);
+  assert.equal(Object.keys(release.sha256).length,16);
+});
+test('Six direct links and seven canonical URLs', () => {
+  assert.equal(new Set(catalog.tools.map(t=>t.id)).size,6);
+  assert.equal(read('sitemap.xml').match(/<loc>/g).length,7);
+  assert.equal(read('feed.xml').match(/<item>/g).length,6);
+  for (const t of catalog.tools) {
+    assert.ok(home.includes('href="/'+t.id+'/"'));
+    for(const file of ['feed.xml','sitemap.xml','llms.txt'])assert.ok(read(file).includes(t.url));
+  }
+});
+for(const t of catalog.tools)test(t.id+' page has a local calculation and valid example', () => {
+  const html=read(t.id+'/index.html');
+  assert.ok(html.includes('rel="canonical" href="'+t.url+'"'));
+  assert.equal((html.match(/<input /g)||[]).length,t.inputs.length);
+  assert.ok(html.includes('fieldset disabled'));
+  assert.ok(html.includes('href="'+t.related+'"'));
+  const schema=JSON.parse(html.match(/ld\+json">([^<]+)</)[1]);
+  assert.equal(schema.url,t.url);
+  assert.equal(schema.offers.price,'0');
+  assert.deepEqual(FieldCore.run(t.id,t.example),t.result);
+  assert.ok(!html.includes(' action='));
+});
+test('No tracking, network submission or HTML interpolation in interactive code',()=>{
+  for(const file of ['core.js','client.js'])assert.doesNotMatch(read(file),/\.innerHTML|\.outerHTML|\bfetch\(|XMLHttpRequest|sendBeacon|localStorage|sessionStorage|document\.cookie|location\.search/);
+});
