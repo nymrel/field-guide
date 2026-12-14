@@ -1,0 +1,41 @@
+name: Field Guide daily checks
+on:
+  schedule:
+    - cron: '17 18 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/field-guide.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: field-guide-daily
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: github.repository == 'nymrel/field-guide' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check decisions, examples, metadata and verifier
+        run: |
+          node build.cjs
+          node --test core.test.cjs build.test.cjs check-live.test.cjs
+          node release.cjs
+      - name: Compare live pages and assets with the tested source
+        run: node check-live.cjs
+      - name: Exercise all six tools and the printable cases
+        run: |
+          npm install --prefix "$RUNNER_TEMP/ui" --no-fund --no-audit --ignore-scripts --no-save jsdom@26.1.0
+          NODE_PATH="$RUNNER_TEMP/ui/node_modules" node ui.test.cjs
