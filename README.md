@@ -1,6 +1,6 @@
 # Nymrel Field Guide
 
-[Open the Field Guide](https://fieldguide.nymrel.com/)
+[Open the Field Guide](https://fieldguide.nymrel.com/) · [Get the printable QR handout](Nymrel-Field-Guide.pdf) · [Explore 26 worked examples](https://fieldguide.nymrel.com/examples/)
 
 Six free tools for everyday decisions. Try a worked example, change a number and see how the answer changes. No account required.
 
